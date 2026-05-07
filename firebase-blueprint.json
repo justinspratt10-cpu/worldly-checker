@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Contribution": {
+      "title": "User Contribution",
+      "description": "A user-submitted environmental datapoint",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Auth user ID who submitted this"
+        },
+        "userName": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["tree_planting", "wildlife_sighting"]
+        },
+        "description": {
+          "type": "string"
+        },
+        "photoBase64": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "required": ["userId", "userName", "type", "description", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/contributions/{contributionId}": {
+      "schema": {
+        "$ref": "#/entities/Contribution"
+      },
+      "description": "Stores user contributions like tree planting and wildlife sightings"
+    }
+  }
+}
